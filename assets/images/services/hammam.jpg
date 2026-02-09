@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1f3a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0e27;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#grad4)"/>
+  <circle cx="300" cy="200" r="40" fill="#00d4ff" opacity="0.3"/>
+  <circle cx="400" cy="180" r="50" fill="#00ffaa" opacity="0.25"/>
+  <circle cx="500" cy="200" r="35" fill="#00d4ff" opacity="0.3"/>
+  <path d="M 280 250 Q 290 220 300 250 Q 310 280 320 250" stroke="#00ffaa" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M 380 250 Q 390 220 400 250 Q 410 280 420 250" stroke="#00d4ff" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M 480 250 Q 490 220 500 250 Q 510 280 520 250" stroke="#00ffaa" stroke-width="3" fill="none" opacity="0.5"/>
+  <rect x="250" y="320" width="300" height="40" rx="20" fill="#d4af37" opacity="0.2"/>
+  <text x="400" y="460" font-family="Arial" font-size="48" fill="#00d4ff" text-anchor="middle" font-weight="bold">HAMMAM</text>
+  <text x="400" y="500" font-family="Arial" font-size="24" fill="#d4af37" text-anchor="middle">Purification Thermale</text>
+</svg>

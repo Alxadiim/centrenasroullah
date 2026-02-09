@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="grad7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e27;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1f3a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#grad7)"/>
+  <circle cx="400" cy="250" r="90" fill="#00ffaa" opacity="0.2"/>
+  <path d="M 400 160 Q 420 200 400 240 Q 380 200 400 160" fill="#d4af37" opacity="0.5"/>
+  <path d="M 320 220 Q 340 240 360 250" stroke="#00ffaa" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M 440 250 Q 460 240 480 220" stroke="#00ffaa" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M 360 280 Q 380 300 400 310" stroke="#00d4ff" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M 440 310 Q 420 300 400 310" stroke="#00d4ff" stroke-width="3" fill="none" opacity="0.6"/>
+  <circle cx="350" cy="230" r="20" fill="#00ffaa" opacity="0.3"/>
+  <circle cx="450" cy="230" r="20" fill="#00ffaa" opacity="0.3"/>
+  <circle cx="400" cy="300" r="25" fill="#d4af37" opacity="0.3"/>
+  <text x="400" y="420" font-family="Arial" font-size="44" fill="#00ffaa" text-anchor="middle" font-weight="bold">PRODUITS BIO</text>
+  <text x="400" y="460" font-family="Arial" font-size="24" fill="#d4af37" text-anchor="middle">Naturel & Sain</text>
+</svg>
