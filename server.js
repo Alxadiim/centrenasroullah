@@ -21,6 +21,16 @@ app.use(express.static(path.join(__dirname)));
 
 app.get('/health', (req, res) => res.json({ ok: true }));
 
+// new: expose package version for quick checks
+app.get('/version', (req, res) => {
+    try {
+        const pkg = require('./package.json');
+        return res.json({ version: pkg.version || 'unknown' });
+    } catch (e) {
+        return res.json({ version: 'unknown' });
+    }
+});
+
 app.post('/api/send-whatsapp', async (req, res) => {
     const { name, email, phone, service, message } = req.body || {};
 
@@ -33,30 +43,65 @@ app.post('/api/send-whatsapp', async (req, res) => {
     try {
         const url = `https://graph.facebook.com/v17.0/${WHATSAPP_PHONE_NUMBER_ID}/messages`;
 
-        const body = {
+        // Send notification to admin
+        const adminBody = {
             messaging_product: 'whatsapp',
             to: ADMIN_WHATSAPP_NUMBER,
             type: 'text',
             text: { body: text }
         };
 
-        const resp = await fetch(url, {
+        const adminResp = await fetch(url, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${WHATSAPP_TOKEN}`,
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(body)
+            body: JSON.stringify(adminBody)
         });
 
-        const json = await resp.json();
+        const adminJson = await adminResp.json();
 
-        if (!resp.ok) {
-            console.error('WhatsApp API error', json);
-            return res.status(502).json({ error: 'WhatsApp API error', details: json });
+        if (!adminResp.ok) {
+            console.error('WhatsApp API error (admin)', adminJson);
+            return res.status(502).json({ error: 'WhatsApp API error (admin)', details: adminJson });
         }
 
-        return res.json({ success: true, result: json });
+        // Optionally send a confirmation message to the client (requires client opt-in to receive WhatsApp messages)
+        let clientResult = null;
+        if (phone) {
+            try {
+                // Normalize phone (keep digits only, no +)
+                const clientPhone = phone.replace(/\D/g, '');
+                const clientText = `Bonjour ${name}, votre demande de rendez-vous pour ${service} a bien été reçue. Nous vous contacterons bientôt. Centre Nasroullah`;
+
+                const clientBody = {
+                    messaging_product: 'whatsapp',
+                    to: clientPhone,
+                    type: 'text',
+                    text: { body: clientText }
+                };
+
+                const clientResp = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${WHATSAPP_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(clientBody)
+                });
+
+                clientResult = await clientResp.json();
+
+                if (!clientResp.ok) {
+                    console.warn('WhatsApp API warning (client)', clientResult);
+                }
+            } catch (errClient) {
+                console.warn('Failed to send client confirmation via WhatsApp', errClient);
+            }
+        }
+
+        return res.json({ success: true, admin: adminJson, client: clientResult });
     } catch (err) {
         console.error(err);
         return res.status(500).json({ error: 'internal error' });
